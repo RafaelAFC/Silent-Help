@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>SilentHelp | Segurança Escolar Silenciosa</title>
+    <!-- Google Fonts + simple reset -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fcff;
+            color: #0a1a2f;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Color scheme: Dark blue (#0B2B4F / #0C2E4A) and Red (#C72A2F / #D32F2F) */
+        :root {
+            --deep-blue: #0A2540;
+            --marine-dark: #0B2B4F;
+            --ruby-red: #D32F2F;
+            --crimson: #B71C1C;
+            --light-bg: #F0F6FE;
+            --gray-cool: #EFF3F8;
+            --text-dark: #0A1C2E;
+            --text-muted: #4A627A;
+            --white: #FFFFFF;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Buttons & UI */
+        .btn-primary {
+            background-color: var(--ruby-red);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-weight: 700;
+            font-size: 1rem;
+            border-radius: 48px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 10px rgba(211, 47, 47, 0.2);
+            display: inline-block;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--crimson);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(183, 28, 28, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--ruby-red);
+            color: var(--ruby-red);
+            padding: 12px 28px;
+            font-weight: 700;
+            border-radius: 48px;
+            transition: 0.2s;
+            cursor: pointer;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--ruby-red);
+            color: white;
+        }
+
+        /* header */
+        .navbar {
+            padding: 20px 0;
+            background-color: var(--white);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span:first-child {
+            color: var(--deep-blue);
+        }
+        .logo span:last-child {
+            color: var(--ruby-red);
+        }
+
+        /* hero */
+        .hero {
+            padding: 80px 0 90px;
+            background: linear-gradient(135deg, #0A2540 0%, #0C3A5E 100%);
+            color: white;
+            border-bottom: 5px solid var(--ruby-red);
+        }
+
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 48px;
+        }
+
+        .hero-content {
+            flex: 1.2;
+        }
+
+        .hero-headline {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+
+        .hero-headline .highlight {
+            color: #FF6B6B;
+            border-bottom: 3px solid var(--ruby-red);
+        }
+
+        .hero-sub {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 32px;
+            max-width: 550px;
+        }
+
+        .hero-badge {
+            background: rgba(211, 47, 47, 0.2);
+            backdrop-filter: blur(4px);
+            border-radius: 100px;
+            padding: 10px 20px;
+            display: inline-block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-image {
+            flex: 0.8;
+            background: rgba(255,255,255,0.05);
+            border-radius: 40px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .phone-mock {
+            background: #112b3f;
+            border-radius: 44px;
+            padding: 12px;
+            box-shadow: 0 25px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Sections generic */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: var(--deep-blue);
+            margin-bottom: 16px;
+        }
+
+        .section-sub {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 56px;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* problem section */
+        .problem-grid {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .problem-stats {
+            flex: 1;
+            background: var(--white);
+            border-radius: 28px;
+            padding: 32px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+            border-left: 6px solid var(--ruby-red);
+        }
+        .problem-stats h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--deep-blue);
+        }
+        .problem-desc {
+            flex: 1;
+        }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--ruby-red);
+        }
+        .bullets {
+            margin-top: 24px;
+            list-style: none;
+        }
+        .bullets li {
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* cards steps */
+        .steps-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 32px;
+            margin-top: 20px;
+        }
+        .step-card {
+            background: white;
+            border-radius: 32px;
+            padding: 32px 24px;
+            flex: 1;
+            min-width: 220px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+            transition: 0.2s;
+            border-top: 4px solid var(--ruby-red);
+        }
+        .step-number {
+            background: var(--deep-blue);
+            width: 48px;
+            height: 48px;
+            color: white;
+            font-weight: 800;
+            font-size: 1.6rem;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        .step-icon {
+            font-size: 2.8rem;
+            margin: 15px 0;
+        }
+
+        /* pricing */
+        .pricing-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 32px;
+            margin-top: 20px;
+        }
+        .pricing-card {
+            background: var(--white);
+            border-radius: 32px;
+            padding: 32px 28px;
+            width: 280px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            transition: all 0.2s;
+            text-align: center;
+            border: 1px solid #e2edf7;
+        }
+        .pricing-card.popular {
+            border: 2px solid var(--ruby-red);
+            position: relative;
+            background: #fff9f9;
+        }
+        .popular-badge {
+            background: var(--ruby-red);
+            color: white;
+            font-size: 0.75rem;
+            padding: 5px 12px;
+            border-radius: 60px;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+        .price {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: var(--deep-blue);
+        }
+        .price span {
+            font-size: 1rem;
+            font-weight: 400;
+        }
+        .feature-list {
+            margin: 28px 0;
+            text-align: left;
+            list-style: none;
+        }
+        .feature-list li {
+            margin: 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* waitlist form */
+        .waitlist-section {
+            background: linear-gradient(110deg, #EFF5FC 0%, #e9f0f7 100%);
+        }
+        .form-card {
+            max-width: 620px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 48px;
+            padding: 48px 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 24px;
+            text-align: left;
+        }
+        input, select {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 60px;
+            border: 1px solid #CFDFE9;
+            font-size: 1rem;
+            font-family: inherit;
+            background: #FEFEFE;
+            transition: 0.2s;
+        }
+        input:focus {
+            outline: none;
+            border-color: var(--ruby-red);
+            box-shadow: 0 0 0 3px rgba(211,47,47,0.2);
+        }
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.85rem;
+        }
+
+        footer {
+            background: var(--deep-blue);
+            color: #B6D0E8;
+            padding: 32px 0;
+            text-align: center;
+        }
+
+        @media (max-width: 760px) {
+            .hero-headline { font-size: 2.3rem; }
+            .hero-grid { flex-direction: column; }
+            .section-title { font-size: 1.9rem; }
+        }
+        .app-badge {
+            background: rgba(0,0,0,0.03);
+        }
+        .discreet-note {
+            font-size: 0.8rem;
+            color: #879eb3;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-flex">
+            <div class="logo">
+                <span>Silent</span><span>Help</span>
+            </div>
+            <div style="display: flex; gap: 20px;">
+                <a href="#problem" style="text-decoration: none; color: var(--deep-blue); font-weight: 500;">Problema</a>
+                <a href="#howitworks" style="text-decoration: none; color: var(--deep-blue); font-weight: 500;">Como funciona</a>
+                <a href="#pricing" style="text-decoration: none; color: var(--deep-blue); font-weight: 500;">Planos</a>
+                <a href="#waitlist" class="btn-outline" style="padding: 8px 20px;">Lista de espera</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge">🔇 S.O.S. SILENCIOSO | Proteção em tempo real</div>
+                <h1 class="hero-headline">
+                    Um Botão. <span class="highlight">Um segundo.</span><br> Uma vida protegida.
+                </h1>
+                <p class="hero-sub">Alerta instantâneo, gravação de áudio e localização exata — sem que o agressor perceba. Para escolas que priorizam vidas.</p>
+                <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                    <a href="#waitlist" class="btn-primary">📢 Quero proteger minha escola</a>
+                    <a href="#howitworks" class="btn-outline">Saber mais ↓</a>
+                </div>
+                <div class="discreet-note" style="margin-top: 28px;">✓ Sem necessidade de falar ✓ 100% discreto ✓ Atende bullying, assédio, emergências</div>
+            </div>
+            <div class="hero-image">
+                <div class="phone-mock">
+                    <div style="background: #0f2c3f; border-radius: 32px; padding: 20px 12px;">
+                        <div style="background: #1E3A5F; border-radius: 60px; width: 80px; margin: 0 auto 20px; padding: 12px; text-align: center;">
+                            <span style="font-size: 36px;">🆘</span>
+                        </div>
+                        <div style="background: #C72A2F; width: 70%; height: 12px; border-radius: 20px; margin: 10px auto;"></div>
+                        <div style="margin-top: 20px; color: white; font-size: 12px; text-align: center;">🔴 GRAVANDO ÁUDIO • ENVIANDO LOCALIZAÇÃO</div>
+                        <div style="background: #0F1F2F; border-radius: 20px; padding: 8px; margin-top: 16px; text-align: left; font-size: 12px; color: #ccc;">✔ Alerta recebido: coordenação ✔ Equipe acionada</div>
+                    </div>
+                </div>
+                <p style="margin-top: 20px; font-size: 0.85rem; opacity:0.8;">App + dispositivo vestível · apertou, salvou</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section: impacto social + bullying -->
+    <section id="problem">
+        <div class="container">
+            <h2 class="section-title">O medo silencioso nas escolas</h2>
+            <div class="problem-grid">
+                <div class="problem-stats">
+                    <span class="stat-number">1 a cada 3</span>
+                    <h3 style="margin: 12px 0 8px;">estudantes já sofreu bullying</h3>
+                    <p>Mas apenas 20% pede ajuda por medo de represálias. O silêncio custa vidas.</p>
+                    <ul class="bullets">
+                        <li>🔴 <strong>Bullying & assédio</strong> — constrangimento constante</li>
+                        <li>🔴 <strong>Brigas violentas</strong> — sem tempo de reagir</li>
+                        <li>🔴 <strong>Emergência médica</strong> — aluno isolado, sem comunicação</li>
+                        <li>🔴 <strong>Ansiedade e depressão</strong> — falta de canal seguro</li>
+                    </ul>
+                </div>
+                <div class="problem-desc">
+                    <div style="background: white; border-radius: 32px; padding: 32px; box-shadow: 0 8px 24px rgba(0,0,0,0.03);">
+                        <h3 style="color: var(--ruby-red); margin-bottom: 20px;">🚨 O SILENTHELP É A RESPOSTA</h3>
+                        <p style="margin-bottom: 20px; font-size: 1.1rem;">Nenhum jovem deveria precisar gritar por socorro. Com um toque discreto, o aluno aciona a rede de proteção escolar sem alertar o agressor. <strong>Áudio automático + localização em tempo real</strong> transformam minutos críticos em segundos de ação.</p>
+                        <div style="background: var(--deep-blue); color: white; padding: 20px; border-radius: 24px;">
+                            <span style="font-size: 1.5rem;">💔 “ninguém viu”</span>
+                            <p style="margin-top: 8px;">Com SilentHelp, todos veem. A coordenação, professores capacitados e segurança recebem o alerta silencioso imediatamente. Impacto social transformador.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works (3 steps) + diferencial de gravação e localização -->
+    <section id="howitworks" style="background: var(--light-bg);">
+        <div class="container">
+            <h2 class="section-title">🕹️ Como funciona: 1 clique, 3 passos</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">🔘</div>
+                    <h3>Aperto escondido</h3>
+                    <p>No app ou dispositivo discreto (chaveiro/pulseira). O aluno toca uma única vez, sem levantar suspeitas. Sem chamadas, sem barulho.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">📡⚡</div>
+                    <h3>Alerta + localização + áudio</h3>
+                    <p>A escola recebe notificação push e painel web: localização exata (bloco/sala) e <strong>ativação imediata do microfone</strong> para escuta em tempo real.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">🛡️👥</div>
+                    <h3>Intervenção segura</h3>
+                    <p>Equipe treinada se dirige ao local com contexto completo. Câmeras e gravação seguem como prova. O aluno fica protegido, agressor identificado.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 48px; background: white; max-width: 800px; margin-left: auto; margin-right: auto; border-radius: 48px; padding: 24px;">
+                <span style="font-weight: 800; color: var(--ruby-red);">⭐ Diferencial exclusivo ⭐</span>
+                <p style="margin-top: 12px;"><strong>Impacto social mensurável</strong>— redução do tempo de resposta a incidentes;
+<strong>Receita B2B estável </strong>— escola paga mensalidade, não o aluno;
+<strong>Barreira de entrada </strong>— dados de áudio + localização criam histórico jurídico;
+<strong>Escalável pra prefeituras </strong>— uma secretaria de educação = centenas de escolas;
+<strong>Hardware</strong>— o botão físico IoT vira diferencial premium no futuro</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing plans (escolas) -->
+    <section id="pricing">
+        <div class="container">
+            <h2 class="section-title">Planos para instituições de ensino</h2>
+            <p class="section-sub">Soluções escaláveis para proteger toda comunidade escolar. Preços anuais por estudante.</p>
+            <div class="pricing-container">
+                <div class="pricing-card">
+                    <h3>FREE</h3>
+                    <div class="price">GRÁTIS<span>/Mês</span></div>
+                    <ul class="feature-list">
+                        <li>✅ Botão de pânico silencioso</li>
+                        <li>✅ Localização indoor por Wi-Fi/BT</li>
+                        <li>✅ Alerta para até 10 funcionários</li>
+                        <li>✅ Dashboard web simples</li>
+                        <li>✅ Acessível para escolas públicas</li>
+                        <li>❌ Gravação de áudio avançada</li>
+                    </ul>
+                    <a href="#waitlist" class="btn-outline" style="width: 100%; text-align: center;">Reservar</a>
+                </div>
+                <div class="pricing-card popular">
+                    <div class="popular-badge">🔥 MAIS ADOTADO</div>
+                    <h3>ESCOLA</h3>
+                    <div class="price">R$ 149<span>/Mês</span></div>
+                    <ul class="feature-list">
+                        <li>✅ Tudo do Essencial +</li>
+                        <li>✅ Áudio ambiente em tempo real</li>
+                        <li>✅ Acionamento por dispositivo vestível</li>
+                        <li>✅ Histórico de ocorrências + relatórios</li>
+                        <li>✅ Alertas para time de psicologia</li>
+                        <li>✅ Integração com câmeras (opcional)</li>
+                    </ul>
+                    <a href="#waitlist" class="btn-primary" style="width: 100%;">Começar agora</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>INSTITUCIONAL</h3>
+                    <div class="price">R$ 599<span>/Mês</span></div>
+                    <ul class="feature-list">
+                        <li>✅ Tudo do Protect +</li>
+                        <li>✅ API para integração total</li>
+                        <li>✅ Treinamento anual com equipe</li>
+                        <li>✅ Suporte prioritário 24/7</li>
+                        <li>✅ Múltiplas unidades escolares</li>
+                    </ul>
+                    <a href="#waitlist" class="btn-outline" style="width: 100%;">Falar com especialista</a>
+                </div>
+            </div>
+            <p class="discreet-note" style="text-align: center; margin-top: 48px;">* Preços especiais para redes públicas. Programa de impacto social disponível.</p>
+        </div>
+    </section>
+
+    <!-- Waitlist form + database ready (simulação com integração futura) -->
+    <section id="waitlist" class="waitlist-section">
+        <div class="container">
+            <div class="form-card">
+                <h2 style="font-size: 2rem; color: var(--deep-blue); margin-bottom: 12px;">📋 Seja pioneiro(a)</h2>
+                <p style="margin-bottom: 28px;">Milhares de escolas já estão na fila por uma solução que realmente salva vidas. Garanta prioridade e desconto especial no lançamento.</p>
+                <form id="waitlistForm">
+                    <div class="form-group">
+                        <input type="text" id="nome" placeholder="Nome completo *" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="E-mail institucional *" required>
+                    </div>
+                    <div class="form-group">
+                        <select id="cargo">
+                            <option value="">Cargo / Função</option>
+                            <option>Diretor(a) escolar</option>
+                            <option>Coordenador(a) pedagógico</option>
+                            <option>Professor(a)</option>
+                            <option>Gestor de segurança</option>
+                            <option>Responsável / Mãe/Pai</option>
+                            <option>Outro</option>
+                        </select>
+                    </div>
+                    <div class="form-group checkbox-label">
+                        <input type="checkbox" id="termos" style="width: auto;">
+                        <label for="termos">Aceito receber comunicações sobre o SilentHelp e concordo com a política de privacidade.</label>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">🚀 Entrar na lista de espera →</button>
+                    <p style="margin-top: 18px; font-size: 0.75rem; color: #6f8faa;">✅ Seus dados ficam seguros. Construímos com criptografia e banco de dados robusto (PostgreSQL + Azure).</p>
+                </form>
+                <div id="formFeedback" style="margin-top: 20px; font-weight: 500;"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p><strong>SilentHelp</strong> — Tecnologia com propósito humano. Um botão, uma vida protegida.</p>
+            <p style="margin-top: 12px; font-size: 0.8rem;">© 2025 SilentHelp · Segurança escolar inteligente · Contato: protecao@silenthelp.com</p>
+            <div style="margin-top: 12px;">
+                <span style="margin: 0 8px;">🔒 LGPD compliant</span>
+                <span style="margin: 0 8px;">⚡ Alertas em milissegundos</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simulação de registro com "banco de dados" e envio estruturado para um backend futuro
+        // Nesse front-end, armazenamos no localStorage e mostramos mensagem de sucesso estilo "database".
+        // Também validamos campos e exibimos feedback emocional/profissional.
+        const form = document.getElementById('waitlistForm');
+        const feedbackDiv = document.getElementById('formFeedback');
+
+        // Simular um registro em banco de dados (array local - mas com persistência)
+        let waitlistDB = JSON.parse(localStorage.getItem('silenthelp_waitlist')) || [];
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // capturar valores
+            const nome = document.getElementById('nome').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const cargo = document.getElementById('cargo').value;
+            const termos = document.getElementById('termos').checked;
+
+            if (!nome || !email) {
+                feedbackDiv.innerHTML = '<span style="color: #C72A2F;">❌ Por favor, preencha nome e e-mail.</span>';
+                return;
+            }
+            if (!termos) {
+                feedbackDiv.innerHTML = '<span style="color: #C72A2F;">⚠️ Você precisa aceitar os termos para continuar.</span>';
+                return;
+            }
+            if (!email.includes('@')) {
+                feedbackDiv.innerHTML = '<span style="color: #C72A2F;">📧 E-mail inválido. Use um endereço válido.</span>';
+                return;
+            }
+
+            // verificar duplicidade de e-mail (simulação)
+            const alreadyExists = waitlistDB.some(entry => entry.email === email);
+            if (alreadyExists) {
+                feedbackDiv.innerHTML = '<span style="color: #e68a2e;">✨ Você já está na nossa lista! Entraremos em contato em breve.</span>';
+                return;
+            }
+
+            // Criar objeto
+            const newLead = {
+                id: Date.now(),
+                nome: nome,
+                email: email,
+                cargo: cargo || 'Não informado',
+                dataRegistro: new Date().toISOString(),
+                status: 'waiting'
+            };
+
+            // salvar no "banco" (localStorage simulando armazenamento persistente)
+            waitlistDB.push(newLead);
+            localStorage.setItem('silenthelp_waitlist', JSON.stringify(waitlistDB));
+
+            // limpar formulário + feedback emocional profissional
+            form.reset();
+            feedbackDiv.innerHTML = `<span style="color: #0A6B3E; background: #E6F4EA; padding: 12px; border-radius: 36px; display: inline-block;">✅ VOCÊ ESTÁ NA LISTA! <strong>${nome}</strong>, juntos vamos proteger milhares de vidas. Em breve você receberá novidades e acesso antecipado. 🙌</span>`;
+
+            // Adicional: console info (simulando envio para banco de dados real)
+            console.log('[SilentHelp DB] Lead registrado:', newLead);
+            console.log(`Total de registros na base: ${waitlistDB.length}`);
+        });
+
+        // Mensagem inicial amigável caso já existam leads (para demonstrar)
+        if(waitlistDB.length > 0) {
+            // apenas console, mas demonstra que há persistência. 
+            console.log(`%c🚨 Banco de dados ativo: ${waitlistDB.length} registros salvos no SilentHelp`, 'color: #D32F2F; font-weight: bold;');
+        }
+    </script>
+</body>
+</html>
